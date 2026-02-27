@@ -1,0 +1,36 @@
+:root {
+  --container: 1100px;
+  --pad: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui;
+}
+
+.container {
+  max-width: var(--container);
+  margin: auto;
+  padding: 0 var(--pad);
+}
+
+.header {
+  border-bottom: 1px solid #ddd;
+
+  &__inner {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.main {
+  padding: 20px 0;
+}
+
+.footer {
+  border-top: 1px solid #ddd;
+  padding: 20px 0;
+  text-align: center;
+}
