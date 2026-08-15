@@ -1,0 +1,27 @@
+{
+  "name": "@synapxlab/buildereditor",
+  "version": "1.0.0",
+  "description": "Pagebuilder - editor - Markdown",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:synapxLab/buildereditor.git"
+  },
+  "files": ["src","httpdocs","LICENSE","README.md"],
+  "keywords": ["Pagebuilder","editor","Markdown","npm"],
+  "author": "SynapxLab",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/synapxlab/buildereditor/issues"
+  },
+  "homepage": "https://github.com/synapxlab/buildereditor#readme",
+  "engines": { "node": ">=14.0.0" },
+  "scripts": {
+    "dev": "npx http-server httpdocs -p 8000 -o",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "jsdom": "^27.0.1",
+    "vitest": "^3.2.4"
+  }
+}

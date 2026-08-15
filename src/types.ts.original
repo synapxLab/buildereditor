@@ -1,0 +1,139 @@
+// ─── Document model ──────────────────────────────────────────────────────────
+
+export interface BuilderDocument {
+  version: number;
+  sections: Section[];
+}
+
+export interface Section {
+  id: string;
+  props: SectionProps;
+  rows: Row[];
+}
+
+export interface SectionProps {
+  padding?: string;
+  background?: string;
+  [key: string]: unknown;
+}
+
+export interface Row {
+  id: string;
+  props: RowProps;
+  columns: Column[];
+}
+
+export interface RowProps {
+  gap?: number;
+  background?: string;
+  padding?: string;
+  [key: string]: unknown;
+}
+
+export interface Column {
+  id: string;
+  props: ColumnProps;
+  blocks: Block[];
+}
+
+export interface ColumnProps {
+  width?: number;
+  padding?: string;
+  verticalAlign?: 'top' | 'middle' | 'bottom';
+  [key: string]: unknown;
+}
+
+export interface Block {
+  id: string;
+  type: string;
+  props: Record<string, unknown>;
+}
+
+// ─── Selection ────────────────────────────────────────────────────────────────
+
+export type NodeType = 'section' | 'row' | 'column' | 'block';
+
+export interface SelectedNode {
+  type: NodeType;
+  id: string;
+  sectionId?: string;
+  rowId?: string;
+  columnId?: string;
+}
+
+// ─── Block definition ─────────────────────────────────────────────────────────
+
+export interface BlockDefinition {
+  type: string;
+  label: string;
+  icon: string;
+  defaultProps: Record<string, unknown>;
+  render(block: Block, ctx: RenderContext): HTMLElement;
+  propertiesSchema: PropertyField[];
+}
+
+export interface RenderContext {
+  editable: boolean;
+  assets?: AssetConfig;
+  onUpdate?: (props: Record<string, unknown>) => void;
+}
+
+// ─── Properties panel ─────────────────────────────────────────────────────────
+
+export type PropertyFieldType =
+  | 'text'
+  | 'textarea'
+  | 'color'
+  | 'number'
+  | 'select'
+  | 'url'
+  | 'range'
+  | 'asset'
+  | 'html';
+
+export interface PropertyField {
+  key: string;
+  label: string;
+  type: PropertyFieldType;
+  options?: { label: string; value: string }[];
+  min?: number;
+  max?: number;
+  step?: number;
+  placeholder?: string;
+  unit?: string;
+}
+
+// ─── Plugin ───────────────────────────────────────────────────────────────────
+
+export interface Plugin {
+  name: string;
+  install(builder: unknown): void;
+}
+
+// ─── Assets ───────────────────────────────────────────────────────────────────
+
+export interface AssetConfig {
+  pick: () => Promise<{ url: string; alt?: string }>;
+}
+
+// ─── Builder options ──────────────────────────────────────────────────────────
+
+export interface BuilderOptions {
+  mount: HTMLElement;
+  assets?: AssetConfig;
+  initialJson?: BuilderDocument;
+  theme?: Record<string, string>;
+  plugins?: Plugin[];
+}
+
+// ─── v2 extension interfaces (not implemented) ───────────────────────────────
+
+export interface EditorPane {
+  type: string;
+  mount(container: HTMLElement): void;
+  getValue(): string;
+  setValue(value: string): void;
+  destroy(): void;
+}
+
+// EditorMarkdown, EditorCode, EditorTwig will implement EditorPane in v2
